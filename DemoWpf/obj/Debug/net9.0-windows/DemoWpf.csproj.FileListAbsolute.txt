@@ -1,0 +1,59 @@
+C:\Users\pawel\Desktop\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\App.g.cs
+C:\Users\pawel\Desktop\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\DemoWpf_MarkupCompile.cache
+C:\Users\pawel\Desktop\Desktop\z3\DemoWpf\bin\Debug\net9.0-windows\DemoWpf.exe
+C:\Users\pawel\Desktop\Desktop\z3\DemoWpf\bin\Debug\net9.0-windows\DemoWpf.deps.json
+C:\Users\pawel\Desktop\Desktop\z3\DemoWpf\bin\Debug\net9.0-windows\DemoWpf.runtimeconfig.json
+C:\Users\pawel\Desktop\Desktop\z3\DemoWpf\bin\Debug\net9.0-windows\DemoWpf.dll
+C:\Users\pawel\Desktop\Desktop\z3\DemoWpf\bin\Debug\net9.0-windows\DemoWpf.pdb
+C:\Users\pawel\Desktop\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\MainWindow.baml
+C:\Users\pawel\Desktop\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\MainWindow.g.cs
+C:\Users\pawel\Desktop\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\DemoWpf.g.resources
+C:\Users\pawel\Desktop\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\DemoWpf.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\pawel\Desktop\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\DemoWpf.AssemblyInfoInputs.cache
+C:\Users\pawel\Desktop\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\DemoWpf.AssemblyInfo.cs
+C:\Users\pawel\Desktop\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\DemoWpf.csproj.CoreCompileInputs.cache
+C:\Users\pawel\Desktop\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\DemoWpf.dll
+C:\Users\pawel\Desktop\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\refint\DemoWpf.dll
+C:\Users\pawel\Desktop\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\DemoWpf.pdb
+C:\Users\pawel\Desktop\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\DemoWpf.genruntimeconfig.cache
+C:\Users\pawel\Desktop\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\ref\DemoWpf.dll
+D:\stud\sem 5\Desktop\z3\DemoWpf\bin\Debug\net9.0-windows\DemoWpf.exe
+D:\stud\sem 5\Desktop\z3\DemoWpf\bin\Debug\net9.0-windows\DemoWpf.deps.json
+D:\stud\sem 5\Desktop\z3\DemoWpf\bin\Debug\net9.0-windows\DemoWpf.runtimeconfig.json
+D:\stud\sem 5\Desktop\z3\DemoWpf\bin\Debug\net9.0-windows\DemoWpf.dll
+D:\stud\sem 5\Desktop\z3\DemoWpf\bin\Debug\net9.0-windows\DemoWpf.pdb
+D:\stud\sem 5\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\MainWindow.baml
+D:\stud\sem 5\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\MainWindow.g.cs
+D:\stud\sem 5\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\App.g.cs
+D:\stud\sem 5\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\DemoWpf_MarkupCompile.cache
+D:\stud\sem 5\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\DemoWpf.g.resources
+D:\stud\sem 5\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\DemoWpf.GeneratedMSBuildEditorConfig.editorconfig
+D:\stud\sem 5\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\DemoWpf.AssemblyInfoInputs.cache
+D:\stud\sem 5\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\DemoWpf.AssemblyInfo.cs
+D:\stud\sem 5\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\DemoWpf.csproj.CoreCompileInputs.cache
+D:\stud\sem 5\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\DemoWpf.dll
+D:\stud\sem 5\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\refint\DemoWpf.dll
+D:\stud\sem 5\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\DemoWpf.pdb
+D:\stud\sem 5\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\DemoWpf.genruntimeconfig.cache
+D:\stud\sem 5\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\ref\DemoWpf.dll
+D:\stud\sem 5\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\DemoWpf.csproj.AssemblyReference.cache
+D:\stud\sem 5\Desktop\z3\DemoWpf\bin\Debug\net9.0-windows\CommunityToolkit.Mvvm.dll
+D:\stud\sem 5\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\DemoWpf.csproj.Up2Date
+D:\stud\sem 5\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\GeneratedInternalTypeHelper.g.cs
+D:\stud\sem 5\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\DemoWpf_MarkupCompile.lref
+D:\stud\sem 5\Desktop\z3\DemoWpf\bin\Debug\net9.0-windows\Microsoft.Extensions.DependencyInjection.dll
+D:\stud\sem 5\Desktop\z3\DemoWpf\bin\Debug\net9.0-windows\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+D:\stud\sem 5\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\DetailsPage.baml
+D:\stud\sem 5\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\DetailsPage.g.cs
+d:\stud\sem 5\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\Resources\Styles.baml
+d:\stud\sem 5\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\App.baml
+D:\stud\sem 5\Desktop\z3\DemoWpf\bin\Debug\net9.0-windows\SharpVectors.Converters.Wpf.dll
+D:\stud\sem 5\Desktop\z3\DemoWpf\bin\Debug\net9.0-windows\SharpVectors.Core.dll
+D:\stud\sem 5\Desktop\z3\DemoWpf\bin\Debug\net9.0-windows\SharpVectors.Css.dll
+D:\stud\sem 5\Desktop\z3\DemoWpf\bin\Debug\net9.0-windows\SharpVectors.Dom.dll
+D:\stud\sem 5\Desktop\z3\DemoWpf\bin\Debug\net9.0-windows\SharpVectors.Model.dll
+D:\stud\sem 5\Desktop\z3\DemoWpf\bin\Debug\net9.0-windows\SharpVectors.Rendering.Wpf.dll
+D:\stud\sem 5\Desktop\z3\DemoWpf\bin\Debug\net9.0-windows\SharpVectors.Runtime.Wpf.dll
+d:\stud\sem 5\Desktop\z3\DemoWpf\bin\Debug\net9.0-windows\Assets\ikona.png
+d:\stud\sem 5\Desktop\z3\DemoWpf\bin\Debug\net9.0-windows\Assets\ikona.svg
+d:\stud\sem 5\Desktop\z3\DemoWpf\obj\Debug\net9.0-windows\DemoWpf_Content.g.cs

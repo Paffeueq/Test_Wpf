@@ -1,0 +1,667 @@
+\documentclass[twoside]{article}
+\usepackage{graphicx}
+\usepackage{polski}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{epigraph}
+\usepackage{listings}
+\usepackage{soul}
+\usepackage{color}
+\usepackage{multirow}
+\usepackage{subcaption}
+\usepackage{fancyvrb}
+\usepackage{hyperref}
+\usepackage{float}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\lstset{
+	basicstyle=\ttfamily\small,
+	breaklines=true,
+	frame=single,
+	backgroundcolor=\color{gray!10},
+	xleftmargin=0pt,           % <-- Usuwa lewe wcięcie
+	framexleftmargin=0pt       % <-- Usuwa wcięcie ramki
+}
+
+\title{Z3 331720}
+\author{Paweł Myszka}
+\date{\today}
+
+\makeatletter
+
+\begin{document}
+	
+	\pagestyle{fancy}
+	\fancyhead{}
+	\fancyhead[L]{\@title}
+	\fancyhead[R]{\@author}
+	\fancyhead[C]{\@date}
+	
+	\cfoot{\thepage\ / \pageref{LastPage}}
+	
+	\newpage
+	\begin{center}
+		{\Huge \textbf{Laboratorium nr 3}}\\[0.5cm]
+		{\Large Temat: Tworzenie aplikacji typu MVC i MVVM}
+	\end{center}
+	
+	\newpage
+	
+	\section{Zadanie 1- projekt MVC}
+	
+	\subsection{Utworzenie projektu MVC}
+	\begin{lstlisting}[language=bash]
+(base) PS C:\Users\pawel\Desktop\Desktop\z3> dotnet new mvc -n DemoMvc
+(base) PS C:\Users\pawel\Desktop\Desktop\z3> cd ./DemoMvc
+(base) PS C:\Users\pawel\Desktop\Desktop\z3\DemoMvc> dotnet run 
+	\end{lstlisting}
+	
+	\subsection{struktura katalogów:}
+	
+	\begin{figure}[h]{\textwidth}
+		\centering
+		\includegraphics{folder.png}
+		\caption{Struktura katalogów }
+		\label{fig:rbt_rand_height}
+	\end{figure}
+	
+	\begin{itemize}
+		\item   Controllers – tutaj znajdują się klasy kontrolerów obsługujące żądania HTTP.
+		\item  Views – tutaj znajdują się widoki .cshtml, które renderują HTML w przeglądarce.
+		\item  Models – tutaj można przechowywać klasy reprezentujące dane aplikacji.
+		
+	\end{itemize}
+	
+	\subsection{Po dodaniu kontrolera I prostej akcji index i wpisaniu w wyszukiwarkę: http://localhost:5268/Hello: }
+	
+	\begin{figure}[h]{\textwidth}
+		\centering
+		\includegraphics{Hello.png}
+		\caption{Widok na adres w przegląarce}
+		\label{fig:rbt_rand_height}
+	\end{figure}
+	
+	\subsection{Przepływ żądania w MVC}
+	
+	Po wpisaniu adresu w przeglądarce żądanie HTTP trafia najpierw do mechanizmu routingu, który określa, który kontroler i która akcja powinna je obsłużyć. Następnie kontroler wykonuje odpowiednią logikę i przekazuje dane do widoku, który generuje HTML wyświetlany w przeglądarce.
+	
+	\section{Zadanie 2 – Aplikacja UI bez MVVM (WPF)}
+	
+	\subsection{MAUI}
+	
+	MAUI (Multi-platform App UI) to framework firmy Microsoft umożliwiający tworzenie aplikacji działających jednocześnie na Windows, macOS, iOS i Android z jednego wspólnego kodu.  
+	Umożliwia tworzenie interfejsu użytkownika (UI) oraz logiki aplikacji w C\#, bez konieczności pisania osobnych projektów dla każdej platformy.  
+	MAUI pozwala więc na łatwiejsze utrzymanie i rozwój aplikacji wieloplatformowych w porównaniu do tradycyjnych projektów WPF.
+	
+	\subsection{Opis WPF}
+	
+	WPF (Windows Presentation Foundation) to framework firmy Microsoft służący do tworzenia aplikacji desktopowych na system Windows.  
+	Pozwala na projektowanie interfejsu użytkownika (UI) przy użyciu języka XAML oraz programowanie logiki aplikacji w C\#.  
+	WPF jest odpowiedni do tworzenia klasycznych aplikacji desktopowych z rozbudowanym interfejsem graficznym, które nie wymagają wieloplatformowości.
+	
+	\subsection{Utworzenie projektu WPF:}
+	\begin{lstlisting}{language=bash}
+		
+(base) PS C:\Users\pawel\Desktop\Desktop\z3> dotnet new wpf -n DemoWpf
+(base) PS C:\Users\pawel\Desktop\Desktop\z3> cd DemoWpf
+(base) PS C:\Users\pawel\Desktop\Desktop\z3\DemoWpf> dotnet run
+		
+	\end{lstlisting}
+	
+	\subsection{Dodanie elementów UI}
+	W głównym oknie (`MainWindow.xaml`) dodano:
+	\begin{itemize}
+		\item Pole tekstowe \textbf{Imię} (TextBox)
+		\item Pole tekstowe \textbf{Nazwisko} (TextBox)
+		\item Etykietę (Label/TextBlock) do wyświetlania wyniku
+		\item Przycisk \textbf{Połącz} (Button)
+	\end{itemize}
+	Przykładowy kod:
+	\begin{lstlisting}{language=Csharp}
+private void TxtFirstName_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
+{
+	firstName = TxtFirstName.Text;
+}
+
+private void TxtLastName_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
+{
+	lastName = TxtLastName.Text;
+}
+	\end{lstlisting}
+	\subsection{Obsługa zdarzeń w code-behind}
+	W pliku `MainWindow.xaml.cs` zaimplementowano:
+	\begin{itemize}
+		\item Zdarzenia \textbf{TextChanged} dla pól tekstowych – zapis wartości do zmiennych.
+		\item Zdarzenie \textbf{Click} przycisku – ustawienie w etykiecie połączonego imienia i nazwiska.
+	\end{itemize}
+	Przykładowy kod:
+	\begin{lstlisting}{language=Csharp}
+private void BtnCombine_Click(object sender, RoutedEventArgs e)
+{
+	LblFullName.Text = $"{firstName} {lastName}";
+}
+	\end{lstlisting}
+	\subsection{Przykladowe uruchomienie aplikacji}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.6\textwidth]{osobno.png}
+		\caption{Ekran przed kliknięciem przycisku}
+		\label{fig:screen1}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.6\textwidth]{razem.png}
+		\caption{Ekran po kliknięciu przycisku}
+		\label{fig:screen2}
+	\end{figure}
+	
+	\section{Zadanie 3 – Refaktoryzacja do MVVM (WPF)}
+	
+	\subsection{Dodanie pakietu CommunityToolkit.Mvvm}
+	
+	\begin{lstlisting}{language=bash}
+(base) PS D:\stud\sem 5\Desktop\z3\DemoWpf> dotnet add package CommunityToolkit.Mvvm
+	\end{lstlisting}
+	
+	
+	\subsection{Utworzenie klasy MainViewModel}
+	Utworzono klasę MainViewModel dziedziczącą po ObservableObject:
+	
+	\begin{lstlisting}{language=csharp}
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using System.Threading.Tasks;
+		
+public partial class MainViewModel : ObservableObject
+{
+	[ObservableProperty]
+	private string firstName;
+			
+[ObservableProperty]
+\begin{figure}
+	\centering
+	\includegraphics[width=0.7\linewidth]{C:/Users/pawel/Downloads/po_zmianie}
+	\caption{}
+	\label{fig:pozmianie}
+\end{figure}
+\begin{figure}
+	\centering
+	\includegraphics[width=0.7\linewidth]{C:/Users/pawel/Downloads/osobno}
+	\caption{}
+	\label{fig:osobno}
+\end{figure}
+\begin{figure}
+	\centering
+	\includegraphics[width=0.7\linewidth]{C:/Users/pawel/Downloads/nowy_przycisk}
+	\caption{}
+	\label{fig:nowyprzycisk}
+\end{figure}
+\begin{figure}
+	\centering
+	\includegraphics[width=0.7\linewidth]{C:/Users/pawel/Downloads/niedziala}
+	\caption{}
+	\label{fig:niedziala}
+\end{figure}
+\begin{figure}
+	\centering
+	\includegraphics[width=0.7\linewidth]{C:/Users/pawel/Downloads/Hello}
+	\caption{}
+	\label{fig:hello}
+\end{figure}
+\begin{figure}
+	\centering
+	\includegraphics[width=0.7\linewidth]{C:/Users/pawel/Downloads/folder}
+	\caption{}
+	\label{fig:folder}
+\end{figure}
+\begin{figure}
+	\centering
+	\includegraphics[width=0.7\linewidth]{C:/Users/pawel/Downloads/dziala}
+	\caption{}
+	\label{fig:dziala}
+\end{figure}
+\begin{figure}
+	\centering
+	\includegraphics[width=0.7\linewidth]{C:/Users/pawel/Downloads/details}
+	\caption{}
+	\label{fig:details}
+\end{figure}
+\begin{figure}
+	\centering
+	\includegraphics[width=0.7\linewidth]{C:/Users/pawel/Downloads/valdiation}
+	\caption{}
+	\label{fig:valdiation}
+\end{figure}
+\begin{figure}
+	\centering
+	\includegraphics[width=0.7\linewidth]{C:/Users/pawel/Downloads/razem}
+	\caption{}
+	\label{fig:razem}
+\end{figure}
+private string lastName;
+			
+public string FullName => $"{FirstName} {LastName}";
+			
+[RelayCommand]
+	public async Task SaveAsync()
+		{
+			await Task.Delay(500);
+			OnPropertyChanged(nameof(FullName));
+		}
+}
+		
+	\end{lstlisting}
+	
+	\subsection{Powiązanie ViewModel z UI}
+	W konstruktorze MainWindow przypisano ViewModel do DataContext:
+	
+	\begin{lstlisting}{language=csharp}
+using System.Windows;
+		
+namespace DemoWpf
+{
+	public partial class MainWindow : Window
+	{
+		public MainWindow()
+			{
+				InitializeComponent();
+				DataContext = new MainViewModel(); 
+			}
+	}
+}
+		
+	\end{lstlisting}
+	
+	\subsection{Zmiany w XAML}
+	Kontrolki zostały powiązane z właściwościami ViewModel za pomocą bindingów:
+	
+	\begin{lstlisting}{language=xml}
+<StackPanel Margin="20">
+<TextBox Text="{Binding FirstName, Mode=TwoWay}" />
+<TextBox Text="{Binding LastName, Mode=TwoWay}" />
+<Button Content="Zapisz" Command="{Binding SaveCommand}" />
+<Label Content="{Binding FullName}" />
+</StackPanel>
+	\end{lstlisting}
+	
+	\subsection{Opis działania}
+	\begin{itemize}
+		\item Wpisanie imienia i nazwiska w TextBox aktualizuje odpowiednie właściwości w ViewModel.
+		\item Właściwość \texttt{FullName} wylicza połączone imię i nazwisko.
+		\item Kliknięcie przycisku \texttt{Zapisz} wywołuje metodę \texttt{SaveAsync()} i powiadamia UI o zmianie \texttt{FullName}.
+		\item Dzięki bindingom UI jest całkowicie oddzielone od logiki aplikacji.
+	\end{itemize}
+	
+	\section{Zadanie 4 – Dodanie IsNotBusy / CanExecute}
+	
+	\subsection{Zmiany w MainViewModel}
+	W ViewModel dodano nowe właściwości i zmodyfikowano komendę:
+	
+	\begin{lstlisting}{language=csharp}
+[ObservableProperty]
+private bool isBusy = false;
+	
+public bool IsNotBusy => !IsBusy;
+		
+[RelayCommand(CanExecute = nameof(IsNotBusy))]
+	public async Task SaveAsync()
+	{
+		IsBusy = true;          
+		await Task.Delay(3000);    
+		IsBusy = false;           
+		OnPropertyChanged(nameof(FullName)); 
+	}
+	\end{lstlisting}
+	
+	\subsection{Przykładowe uruchomienie}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.6\textwidth]{dziala.png}
+		\caption{Przycisk aktywny}
+		\label{fig:screen1}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.6\textwidth]{niedziala.png}
+		\caption{Przycisk nieaktywny (IsBusy = true)}
+		\label{fig:screen2}
+	\end{figure}
+	
+	\section{Zadanie 5 – Walidacja pola Imię}
+	
+	\subsection{Zmiany w MainViewModel}
+	Dodano właściwość ValidationMessage oraz zmodyfikowano metodę SaveAsync():
+	
+	\begin{lstlisting}{language=csharp}
+[ObservableProperty]
+private string validationMessage = "";
+	
+[RelayCommand(CanExecute = nameof(IsNotBusy))]
+	public async Task SaveAsync()
+	{
+	if (string.IsNullOrWhiteSpace(FirstName))
+	{
+		ValidationMessage = "Imię jest wymagane";
+		return;
+	}
+			
+	ValidationMessage = ""; 
+	IsBusy = true;
+	await Task.Delay(500); 
+	IsBusy = false;
+	OnPropertyChanged(nameof(FullName));
+	}
+	\end{lstlisting}
+	
+	\subsection{Zmiany w XAML}
+	Dodano Label powiązany z właściwością \texttt{ValidationMessage}:
+	
+	\begin{lstlisting}{language=xml}
+<Label Content="{Binding ValidationMessage}" Foreground="Red" />
+	\end{lstlisting}
+	
+	Label automatycznie wyświetla komunikat walidacyjny w momencie, gdy pole FirstName jest puste.  
+	
+	\subsection{Przykładowe uruchomienie}
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.6\textwidth]{valdiation.png}
+		\caption{Pole Imię puste – komunikat walidacyjny wyświetlony}
+	\end{figure}
+	
+	\section{Zadanie 6 – ValueConverter}
+	
+	\subsection{Konwerter BoolInverseConverter}
+	Utworzono konwerter odwracający wartość logiczną:
+	
+	\begin{lstlisting}{language=csharp}
+using System;
+using System.Globalization;
+using System.Windows.Data;
+	
+namespace DemoWpf
+{
+	public class BoolInverseConverter : IValueConverter
+	{
+		public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+		=> value is bool b ? !b : false;
+	}
+}
+	\end{lstlisting}
+	
+	\subsection{Użycie konwertera w XAML}
+	
+	\begin{lstlisting}{language=xml}
+<Window.Resources>
+<local:BoolInverseConverter x:Key="BoolInverseConverter"/>
+</Window.Resources>
+		
+<Button Content="Zapisz"
+Command="{Binding SaveCommand}"
+IsEnabled="{Binding IsBusy, Converter={StaticResource BoolInverseConverter}}"/>
+	\end{lstlisting}
+	
+	Przycisk Zapisz wykorzystuje konwerter do dynamicznego ustawienia IsEnabled.
+	
+	\subsection{Cel zastosowania konwertera}
+	Konwerter BoolInverseConverter odwraca wartość \texttt{IsBusy}, aby przycisk „Zapisz” był aktywny tylko wtedy, gdy aplikacja nie wykonuje operacji. Dzięki temu logika pozostaje w ViewModel, a UI automatycznie reaguje, bez ręcznej obsługi w code-behind.
+	
+	\section{Zadanie 7 – Dependency Injection}
+	
+	\subsection{Instalacja pakietu}
+	
+	\begin{lstlisting}{language=bash}
+(base) PS D:\stud\sem 5\Desktop\z3\DemoWpf> dotnet add package Microsoft.Extensions.DependencyInjection
+	\end{lstlisting}
+	
+	\subsection{Konfiguracja w WPF}
+	W pliku App.xaml.cs skonfigurowano kontener DI:
+	
+	\begin{lstlisting}{language=csharp}
+using Microsoft.Extensions.DependencyInjection;
+using System;
+using System.Windows;
+		
+namespace DemoWpf
+{
+	public partial class App : Application
+	{
+		public new static App Current => (App)Application.Current;
+		public IServiceProvider Services { get; }
+				
+		public App()
+		{
+			var serviceCollection = new ServiceCollection();
+			ConfigureServices(serviceCollection);
+			Services = serviceCollection.BuildServiceProvider();
+		}
+				
+		private void ConfigureServices(IServiceCollection services)
+		{
+			services.AddSingleton<MainViewModel>();
+			services.AddSingleton<MainWindow>();
+		}
+				
+		protected override void OnStartup(StartupEventArgs e)
+		{
+			var mainWindow = Services.GetRequiredService<MainWindow>();
+			mainWindow.Show();
+			base.OnStartup(e);
+		}
+	}
+}
+		
+	\end{lstlisting}
+	
+	\subsection{Dodanie ViewModel do okna}
+	W MainWindow.xaml.cs dodano ViewModel:
+	
+	\begin{lstlisting}{language=csharp}
+public partial class MainWindow : Window
+{
+	public MainWindow(MainViewModel vm)
+	{
+		InitializeComponent();
+		DataContext = vm;
+	}
+}
+	\end{lstlisting}
+	
+	\subsection{Wnioski}
+	Dependency Injection (DI) pozwala wstrzykiwać zależności, takie jak ViewModel, bez tworzenia ich ręcznie w kodzie okna. Dzięki temu kod jest bardziej modularny, testowalny i zgodny z wzorcem MVVM. 
+	
+	\section{Zadanie 8 – Testy jednostkowe ViewModelu}
+	
+	\subsection{Utworzenie projektu testowego}
+	Projekt testowy NUnit został utworzony w katalogu DemoTests z targetem net9.0:
+	
+	\begin{lstlisting}{language=bash}
+(base) PS D:\stud\sem 5\Desktop\z3> dotnet new nunit -n DemoTests -f net9.0
+(base) PS D:\stud\sem 5\Desktop\z3> cd DemoTests
+(base) PS D:\stud\sem 5\Desktop\z3\DemoTests> dotnet restore
+		
+(base) PS D:\stud\sem 5\Desktop\z3> dotnet test
+	\end{lstlisting}
+	
+	\subsection{Przykładowe testy}
+	W pliku MainViewModelTests.cs dodano testy sprawdzające:
+	
+	\begin{itemize}
+		\item Poprawne generowanie pełnego imienia \texttt{FullName} po zmianie pól \texttt{FirstName} i \texttt{LastName}.
+		\item Walidację pola \texttt{FirstName} – gdy pozostaje puste, \texttt{ValidationMessage} przyjmuje odpowiednią wartość.
+	\end{itemize}
+	
+	\begin{lstlisting}{language=csharp}
+using NUnit.Framework;
+using DemoWpf;
+		
+namespace DemoTests
+{
+	public class MainViewModelTests
+	{
+		[Test]
+		public void FullName_Updates_OnFirstOrLastChange()
+		{
+			var vm = new MainViewModel();
+			vm.FirstName = "Anna";
+			vm.LastName = "Nowak";
+			Assert.That(vm.FullName, Is.EqualTo("Anna Nowak"));
+		}
+				
+		[Test]
+		public void ValidationMessage_Shows_WhenFirstNameEmpty()
+		{
+			var vm = new MainViewModel();
+			vm.FirstName = "";
+					
+			vm.SaveCommand.Execute(null);
+					
+			Assert.That(vm.ValidationMessage, Is.EqualTo("Imię jest wymagane"));
+		}
+	}
+}
+	\end{lstlisting}
+	Wszystkie testy zakończyły się powodzeniem, co potwierdza poprawne działanie logiki ViewModelu niezależnie od interfejsu użytkownika.
+	
+	\section{Zadanie 9 – Details Page}
+	
+	\subsection{Dodanie nowego okna DetailsPage}
+	Utworzono nowe okno DetailsPage.xaml w projekcie WPF, które służy do wyświetlania szczegółów.
+	
+	\subsection{Obsługa przycisku „Szczegóły”}
+	W MainWindow.xaml dodano przycisk:
+	
+	\begin{lstlisting}{language=xaml}
+<Button Content="Szczegóły" Click="BtnDetails_Click"/>
+	\end{lstlisting}
+	
+	W MainWindow.xaml.cs zaimplementowano obsługę kliknięcia:
+	
+	\begin{lstlisting}{language=csharp}
+private void BtnDetails_Click(object sender, RoutedEventArgs e)
+{
+	var detailsWindow = new DetailsPage((MainViewModel)DataContext);
+	detailsWindow.Show();
+		}
+	\end{lstlisting}
+	
+	Kliknięcie przycisku otwiera nowe okno DetailsPage, przekazując obecny MainViewModel jako DataContext.
+	
+	\subsection{Wyświetlanie danych w DetailsPage}
+	W DetailsPage.xaml ustawiono bindingi do właściwości ViewModelu:
+	
+	\begin{lstlisting}{language=xaml}
+<Window x:Class="DemoWpf.DetailsPage"
+xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+Title="Details" 
+Width="280" Height="200" 
+MinWidth="280" MinHeight="150">
+<StackPanel Margin="20">
+<Label Content="{Binding FullName}" FontWeight="Bold" FontSize="16"/>
+<Label Content="Tutaj możesz wyświetlić szczegóły." FontSize="14"/>
+</StackPanel>
+</Window>
+	\end{lstlisting}
+	
+	\subsection{Efekt działania}
+	Po kliknięciu przycisku Szczegóły użytkownik widzi nowe okno. Dzięki użyciu tego samego ViewModelu co w głównym oknie, dane pozostają zsynchronizowane.
+	
+	\subsection{Przykładowe uruchomienie aplikacji}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.6\textwidth]{nowy_przycisk.png}
+		\caption{Nowy przycisk w oknie głównym aplikacji.}
+	\end{figure}
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.6\textwidth]{details.png}
+		\caption{Okno DetailsPage.}
+	\end{figure}
+	
+	\section{Zadanie 10 – Stylizacja i zasoby}
+	
+	\subsection{Ustawienie koloru głównego odnośnie od trybu jasny/ciemny i koloru dla przycisków }
+	W projekcie utworzono plik Resources/Styles.xaml, w którym zdefiniowano kolory i style:
+	
+	\begin{lstlisting}{language=xaml}
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+<Color x:Key="PrimaryColor">#FF6200EE</Color>
+<SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource PrimaryColor}"/>
+		
+<Style TargetType="Button">
+<Setter Property="Margin" Value="5"/>
+<Setter Property="FontSize" Value="16"/>
+<Setter Property="Padding" Value="8,4"/>
+<Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
+<Setter Property="Foreground" Value="White"/>
+</Style>
+		
+<Color x:Key="LightBackgroundColor">#FFFFFFFF</Color>
+<Color x:Key="DarkBackgroundColor">#FF1E1E1E</Color>
+<SolidColorBrush x:Key="BackgroundBrush" Color="{DynamicResource LightBackgroundColor}"/>
+		
+</ResourceDictionary>
+	\end{lstlisting}
+	
+	Styl został połączony w \texttt{App.xaml}, dzięki czemu jest dostępny globalnie w całej aplikacji.
+	
+	
+	\subsection{Dodanie ikony}
+	W folderze \texttt{Assets} umieszczono plik ikony \texttt{ikona.png} i ustawiono jego \textit{Build Action} na \texttt{Resource}. W MainWindow.xaml dodano obrazek:
+	
+	\begin{lstlisting}{language=xaml}
+<Image Source="Assets/ikona.png" Width="32" Height="32" Margin="0,10,0,0"/>
+	\end{lstlisting}
+	
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.6\textwidth]{po_zmianie.png}
+		\caption{Efekt zastosowania stylów i ikony w aplikacji.}
+	\end{figure}
+	
+\section{Zadanie 11 – Lifecycle (WPF)}
+
+\subsection{Implementacja w WPF}
+W App.xaml.cs obsłużono zdarzenia:
+\begin{itemize}
+	\item \texttt{OnStartup} – log w konsoli: \texttt{Console.WriteLine("[INFO] Aplikacja uruchomiona")}
+	\item \texttt{OnExit} – log w konsoli: \texttt{Console.WriteLine("[INFO] Aplikacja zamykana")}
+\end{itemize}
+
+Aby konsola była widoczna podczas debugowania, w pliku \texttt{DemoWpf.csproj} dodano w sekcji \texttt{Debug} zmianę typu wyjściowego na \texttt{Exe}:
+
+\begin{lstlisting}{language=csharp}
+	<PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+	<OutputType>Exe</OutputType>
+	</PropertyGroup>
+\end{lstlisting}
+
+\subsection{Efekt działania}
+
+\begin{lstlisting}{language=bash}
+(base) PS D:\stud\sem 5\Desktop\z3> dotnet run --project "d:\stud\sem 5\Desktop\z3\DemoWpf\DemoWpf.csproj" -c Debug
+[INFO] Aplikacja uruchomiona
+[INFO] Aplikacja zamykana
+\end{lstlisting}
+
+\subsection{Wnioski}
+W WPF aplikacja działa dopóki użytkownik jej nie zamknie, a logi lifecycle pozwalają obserwować momenty startu i zakończenia. W przeciwieństwie do MAUI, nie ma natywnego stanu „usypiania” aplikacji przez system.
+
+\section{Podsumowanie}
+
+W ramach laboratorium zrealizowano tworzenie aplikacji w architekturze MVC (aplikacja webowa) oraz MVVM (aplikacja desktopowa WPF). Aplikacja WPF została przeprojektowana z podejścia opartego na code-behind do wzorca MVVM z wykorzystaniem biblioteki CommunityToolkit.Mvvm. Zastosowano data binding, walidację danych, konwertery wartości oraz Dependency Injection do zarządzania zależnościami. Logika ViewModelu została przetestowana za pomocą testów jednostkowych NUnit. Aplikację wzbogacono o stylizację globalną, nawigację między oknami oraz obsługę lifecycle. MVVM zapewnia separację logiki od UI, co zwiększa testowalność i utrzymywalność kodu.
+
+\end{document}
+
+
